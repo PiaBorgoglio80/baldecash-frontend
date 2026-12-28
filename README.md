@@ -1,103 +1,74 @@
-# 🪣 Baldecash — Frontend
+# Baldecash | Frontend
 
-Frontend de la prueba técnica **Baldecash** desarrollado con [Vite](https://vitejs.dev/), [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/) y [Axios](https://axios-http.com/).
+Interfaz web de una evaluación técnica full stack centrada en gestión de usuarios, integración con una API REST y permisos por rol.
 
-## 🚀 Funcionalidades
+**Backend complementario:** [baldecash-backend](https://github.com/PiaBorgoglio80/baldecash-backend)
 
-- **Login** con email y password.  
-- Persistencia de sesión en `localStorage` (token JWT).  
-- **Protección de rutas**: sin token, se redirige a `/login`.  
-- **Roles**:
-  - `ADMIN`: puede **crear, editar y eliminar** usuarios.
-  - `REVIEWER`: solo puede **ver el listado**.  
-- **CRUD de usuarios**:
-  - Listado en tabla con ID, nombre, email, rol y fecha de creación.
-  - Modal para **crear usuario** (contraseña obligatoria).
-  - Modal para **editar usuario** (contraseña opcional).
-  - Eliminación con confirmación.  
-- **Logout**: limpia token y redirige a `/login`.  
-- Manejo automático de expiración (401 → redirige a login).
+## Stack
 
-## 📂 Estructura de carpetas
+React 19 · TypeScript · Vite · Axios · React Router.
 
-frontend/
-├─ src/
-│ ├─ api.ts # configuración axios + token
-│ ├─ usersApi.ts # funciones CRUD de usuarios
-│ ├─ App.tsx # rutas con react-router-dom
-│ ├─ pages/
-│ │ ├─ Login.tsx
-│ │ └─ Users.tsx
-│ ├─ components/
-│ │ ├─ Modal.tsx
-│ │ └─ UserForm.tsx
-│ └─ main.tsx
-├─ .env # variables de entorno (VITE_API_URL)
-├─ package.json
-└─ vite.config.ts
+## Funcionalidades
 
-## ⚙️ Configuración
+- Login con email y contraseña y sesión JWT.
+- Rutas protegidas y redirección a login ante respuestas 401.
+- Listado de usuarios con datos básicos y rol.
+- Alta, edición y eliminación mediante formularios y confirmaciones.
+- Acciones visibles según los roles ADMIN y REVIEWER.
+- Cierre de sesión.
 
-### Variables de entorno
-Crear un archivo `.env` en la carpeta `frontend/` con:
-VITE_API_URL=http://localhost:3000
+## Ejecución local
 
+Con Node.js 20.19+ o 22.12+ y npm:
 
-
-> Para producción, usar `.env.production` con la URL real de la API.
-
-### Instalación
 ```bash
-cd frontend
+git clone https://github.com/PiaBorgoglio80/baldecash-frontend.git
+cd baldecash-frontend
 npm install
+```
 
+Crear un archivo `.env` en la raíz:
 
-Desarrollo
+```dotenv
+VITE_API_URL=http://localhost:3000
+```
+
+Iniciar el backend siguiendo su README y habilitar CORS local para el origen del frontend. Después:
+
+```bash
 npm run dev
+```
 
+Abrir la dirección que indique Vite (normalmente http://localhost:5173). Utilizar únicamente las cuentas ficticias creadas por el seed del backend.
 
-Build
+## Comandos
+
+```bash
 npm run build
+npm run lint
+npm run preview
+```
 
+## Capturas del proyecto
 
-🔑 Usuarios de prueba
+### Inicio de sesión
 
-Admin
-
-Email: admin@baldecash.test
-
-Password: Admin123!
-
-Reviewer
-
-Email: cualquiera de los REVIEWER cargados en la DB
-
-Password: Password123! (ejemplo según seed)
-
-🛠️ Tecnologías
-
-React + Vite
-
-TypeScript
-
-Axios
-
-React Router DOM
-```  
-
-📸 Capturas de pantalla
-
-### Login
 ![Login](./docs/screens/login.png)
 
-### Listado de usuarios (ADMIN)
-![Usuarios ADMIN](./docs/screens/usuarios.png)
+### Gestión de usuarios
 
-### Crear usuario
+![Listado](./docs/screens/usuarios.png)
+
+### Alta, edición y eliminación
+
 ![Crear usuario](./docs/screens/crear-usuario.png)
 
-### Editar usuario
 ![Editar usuario](./docs/screens/editar-usuario.png)
 
-### Eliminar usuario
 ![Eliminar usuario](./docs/screens/eliminar-usuario.png)
+
+## Alcance técnico
+
+La interfaz guarda el token en localStorage como parte de esta evaluación; para un sistema de producción convendría revisar la estrategia de almacenamiento y sesión. Los controles visuales de permisos complementan, pero no reemplazan, la autorización del backend.
+
+Proyecto de evaluación técnica.
